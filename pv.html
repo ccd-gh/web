@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <title>Privacy Visualizer Redesigned</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href='https://fonts.googleapis.com/css?family=Kalam' rel='stylesheet'>
+    <script src="https://kit.fontawesome.com/30c939f3bf.js" crossorigin="anonymous"></script>
+  </head>
+  <style>
+    body {
+	padding: 0 320px 0 320px;
+    }
+    
+    @media screen and (max-width: 1440px) {
+	body {
+	    padding: 0 0 0 0;
+	}
+    }
+  </style>
+  <body>
+    <nav>
+      <a href="index.html">&lt- back to home</a>
+    </nav>
+    <header>
+      <h1>Privacy Visualizer</h1>
+    </header>
+    <main>
+      <p>
+      I remade
+      <a href="https://rejectconvenience.com/privacy-visualizer/">
+	reject convenience's privacy visualizer</a>
+	to include more categories and make it possible for each box
+      to have two colors at the same time (well, the second "color" is a frame). Click on
+      a category with the "help" tool to get an explanation of the text, or read the
+      instructions below for more information on how to use the visualizer.
+      </p>
+      <form name="mode-form">
+	<input type="radio" id="pv-mode-help" name="pv-mode" value="help">
+	<label for="pv-mode-help"><i class="fas fa-question"></i>Help</label>
+
+	<input type="radio" id="pv-mode-hl" name="pv-mode" value="hl">
+	<label for="pv-mode-hl"><i class="fas fa-highlighter"></i>Highlight</label>
+
+	<input type="radio" id="pv-mode-box" name="pv-mode" value="box" checked>
+	<label for="pv-mode-box"><i class="fas fa-pencil-ruler"></i>Frame</label>
+
+	<input type="radio" id="pv-mode-clear" name="pv-mode" value="clear" checked>
+	<label for="pv-mode-clear"><i class="fas fa-paint-roller"></i>Clear</label>
+      </form>
+      <br>
+      <div id="pv-main">
+	<div>
+	  <i class="fas fa-heart"></i><span onclick="handle_click(1)">Health</span>
+	</div>
+	<div>
+	  <i class="fas fa-satellite-dish"></i><span onclick="handle_click(2)">Sensor
+	</div>
+	<div>
+	  <i class="fas fa-shopping-bag"></i><span onclick="handle_click(3)">Purchases</span>
+	</div>
+	<div>
+	  <i class="fas fa-credit-card"></i><span onclick="handle_click(4)">Financial</span>
+	</div>
+	<div>
+	  <i class="fas fa-globe-europe"></i><span onclick="handle_click(5)">Coarse location</span>
+	</div>
+	<div>
+	  <i class="fas fa-search-location"></i><span onclick="handle_click(6)">Precise location</span>
+	</div>
+	<div>
+	  <i class="fas fa-info-circle"></i><span onclick="handle_click(7)">Contact info</span>
+	</div>
+	<div>
+	  <i class="fas fa-user-circle"></i><span onclick="handle_click(8)">Contacts</span>
+	</div>
+	<div>
+	  <i class="fas fa-comment-dots"></i><span onclick="handle_click(9)">Text</span>
+	</div>
+	<div>
+	  <i class="fas fa-image"></i><span onclick="handle_click(10)">Images</span>
+	</div>
+	<div>
+	  <i class="fas fa-video"></i><span onclick="handle_click(11)">Recordings</span>
+	</div>
+	<div>
+	  <i class="fas fa-file-audio"></i><span onclick="handle_click(12)">Audio</span>
+	</div>
+	<div>
+	  <i class="fas fa-question"></i><span onclick="handle_click(13)">Customer Support</span>
+	</div>
+	<div>
+	  <i class="fas fa-search"></i><span onclick="handle_click(14)">Search</span>
+	</div>
+	<div>
+	  <i class="fas fa-clock"></i><span onclick="handle_click(15)">Browsing</span>
+	</div>
+	<div>
+	  <i class="fas fa-address-card"></i><span onclick="handle_click(16)">Identifiers</span>
+	</div>
+	<div>
+	  <i class="fas fa-chart-pie"></i><span onclick="handle_click(17)">Usage</span>
+	</div>
+	<div>
+	  <i class="fas fa-eye"></i><span onclick="handle_click(18)">Sensitive info</span>
+	</div>
+	<div>
+	  <i class="fas fa-cog"></i><span onclick="handle_click(19)">Diagnostics</span>
+	</div>
+	<div>
+	  <i class="fas fa-plus"></i><span onclick="handle_click(20)">Other</span>
+	</div>
+      </div>
+      <div id="pv-help">
+      </div>
+      <h2>Visualizer Instructions</h2>
+      <h3>Premise</h3>
+      <p>
+	When reading a privacy policy, you can highlight each category
+	in a color. You can also box them. The meanings are up to you,
+	but there are conventions for colors (see below).
+      </p>
+      <h3>Tools</h3>
+      <ul>
+	<li><b>Help: </b>Shows you information about a category.
+	  It explains what the data is, what benefits it may have,
+	  what consequences it may have, and search terms. You can
+	  search those terms in a privacy policy to get an overview of
+	  the category.
+	</li>
+	<li><b>Highlight: </b>Allows you to color a category blue, yellow or red.</li>
+	<li><b>Box: </b>Allows you to mark a category with dotted, hollow and solid borders.</li>
+	<li><b>Clear: </b>Removes both borders and colors from a category.</li>
+      </ul>
+      <h3>Conventions</h3>
+      <ul>
+	<li><b>Blue: </b>Data that is collected.</li>
+	<li><b>Yellow: </b>Data that is shared.</li>
+	<li><b>Red: </b>Data that is sold.</li>
+      </ul>
+      There is no convention for the boxes (yet).
+      <p><br></p>
+    </main>
+    <footer></footer>
+    <script src="pv.js"></script>
+  </body>
+</html>

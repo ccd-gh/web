@@ -7,6 +7,8 @@ body {
 }
 
 
+
+
 @media screen and (max-width: 1440px) {
     body {
 	padding: 0 0 0 0;
@@ -41,3 +43,55 @@ a:hover {
     float: left;
 }
 
+.highlight {
+    background: #00AAAA
+}
+
+.dred {
+    color: darkred;
+}
+
+/* ignore the naming */
+.orange {
+    color: red;
+}
+
+.yellow {
+    color: yellow;
+}
+
+.green {
+    color: green;
+}
+
+.dgreen {
+    color: darkgreen;
+}
+
+/* Privacy visualizer */
+
+#pv-main {
+    display: grid;
+    grid-template-columns: 25% 25% 25% 25%;
+    border: 2px dashed #222;
+    padding: 5px;
+}
+
+#pv-main div span {
+    cursor: help;
+}
+
+#pv-main span {
+    margin: auto auto auto 15px;
+}
+
+@media screen and (max-width: 900px) {
+    #pv-main {
+	grid-template-columns: 50% 50%;
+    }
+}
+
+#pv-main div {
+    border: 1px dotted #222;
+    text-decoration: underline;
+}
